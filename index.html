@@ -27,6 +27,12 @@ input{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-r
 [hidden]{display:none!important}
 #msg{text-align:center;font-weight:700;min-height:1.7em}
 .cover small{display:block;margin-top:12px;font:400 .9rem Tajawal,sans-serif}
+#shelf{display:flex;flex-direction:column;gap:10px;max-width:600px;margin:auto}
+.book{display:flex;flex-direction:row;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.icon{font-size:28px}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.info small{opacity:.7}
+.book .btn{padding:4px 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -53,10 +59,10 @@ async function load(){
       const card=el('div','book'), a=el('a','btn','قراءة / تحميل');
       a.href=encodeURIComponent(f.name);a.target='_blank';
       const [title,...author]=f.name.replace(/\.pdf$/i,'').replace(/_/g,' ').split('-');
-      const cover=el('div','cover'), inner=el('div','',title.trim());
-      inner.append(el('small','',author.join('-').trim()));
-      cover.append(inner);
-      card.append(cover,a);
+      a.href=f.download_url;
+      const info=el('div','info');
+      info.append(el('b','',title.trim()),el('small','',author.join('-').trim()));
+      card.append(el('span','icon','📕'),info,a);
       return card;
     }));
     if(!books.length)$('msg').textContent='مازال ما فماش كتب منشورة.';
