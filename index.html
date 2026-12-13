@@ -26,6 +26,7 @@ input{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-r
 .del{background:#8d2b2b;color:#fff}
 [hidden]{display:none!important}
 #msg{text-align:center;font-weight:700;min-height:1.7em}
+.cover small{display:block;margin-top:12px;font:400 .9rem Tajawal,sans-serif}
 </style>
 </head>
 <body>
@@ -51,7 +52,11 @@ async function load(){
     $('shelf').replaceChildren(...books.map(f=>{
       const card=el('div','book'), a=el('a','btn','قراءة / تحميل');
       a.href=encodeURIComponent(f.name);a.target='_blank';
-      card.append(el('div','cover',f.name.replace(/\.pdf$/i,'').replace(/_/g,' ')),a);
+      const [title,...author]=f.name.replace(/\.pdf$/i,'').replace(/_/g,' ').split('-');
+      const cover=el('div','cover'), inner=el('div','',title.trim());
+      inner.append(el('small','',author.join('-').trim()));
+      cover.append(inner);
+      card.append(cover,a);
       return card;
     }));
     if(!books.length)$('msg').textContent='مازال ما فماش كتب منشورة.';
